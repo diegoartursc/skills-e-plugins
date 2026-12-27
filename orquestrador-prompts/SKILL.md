@@ -7,7 +7,8 @@ description: >-
   auditoria de relatorios e inspecao visual real antes de indicar os proximos mini-prompts.
   Usar sempre que o usuario pedir para organizar pendencias, planejar um sprint/rodada,
   distribuir tarefas entre IAs, dizer "qual e o proximo passo", criar a pasta
-  orquestra-de-prompts ou revisar relatorios de execucao.
+  orquestra-de-prompts, revisar relatorios de execucao ou preparar a mensagem de status
+  do sprint para os socios (WhatsApp).
 ---
 
 # Orquestrador Multi-IA de Prompts (Skill Global)
@@ -26,11 +27,17 @@ de cada sprint. Sempre registre **Motor Principal + Contingencia 1 + Contingenci
 
 | Plataforma | Motores e Esforcos Disponiveis | Para que Serve Cada Motor / Esforco | Proibido / Cuidados de Cota | Contingencia (se faltar token) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Grok Build** *(antigo Cursor)* | **`Grok High`** · Agente: **`Bot`** | Engenharia rapida, features, refatoracao, bugs, criacao/execucao de testes, revisao de codigo e scripts tecnicos. | Nao editar arquivos que estejam simultaneamente em outra branch/frente. | `Claude Code (Sonnet)` ou `Antigravity (Gemini Carbon High)` |
+| **Grok Build** *(antigo Cursor)* | **`Grok High`** · **`Grok Medium Fast`** *(conferir o nome no seletor)* · Agente: **`Bot`** | **`Grok High`:** engenharia rapida, features, refatoracao, bugs, criacao/execucao de testes, revisao de codigo e scripts tecnicos.<br>**`Grok Medium Fast`:** correcoes pequenas e bem especificadas, com teste que prova o resultado. | Nao editar arquivos que estejam simultaneamente em outra branch/frente. | `Claude Code (Sonnet)` ou `Antigravity (Gemini Carbon High)` |
 | **Claude Code** | **`Opus`** · **`Sonnet`** · **`Haiku`** · Agente: **`Duet`** | **`Opus`:** revisao arquitetural critica de diffs, decisoes de design e parecer final.<br>**`Sonnet`:** automacao no Chrome, builds, testes, capturas, UX e codigo equilibrado.<br>**`Haiku`:** tarefas mecanicas curtas e conferencia de status (olhar, nao decidir).<br>**`Duet`:** execucao paralela/background. | **No plano Pro, o chat abre em `Opus` por padrao** — trocar manualmente para `Sonnet` antes de build/testes/Chrome.<br>**Sessao nova por troca de modelo:** nunca alternar `Opus ↔ Sonnet` na mesma conversa (quebra *prompt cache*). Unica excecao: a conversa do proprio orquestrador (ver "Modelo do Proprio Orquestrador"). | `Codex (GPT-6.2 Sol)` ou `Antigravity (Gemini Carbon / Neon)` |
 | **Codex (ChatGPT)** | **`GPT-6.3 Astra`** *(4× custo do Sol)* · **`GPT-6.2 Sol`** · **`GPT-6.1 Terra`** *(½ custo do Sol)* · **`GPT-6 Luna`** · Agente: **`Dot`** | **`GPT-6 Luna`:** edicoes simples, formatacao e alto volume repetitivo.<br>**`GPT-6.1 Terra` (esforco Baixo):** automacao no Chrome, raciocinio visual e escrita estruturada.<br>**`GPT-6.2 Sol` (esforco Medio):** engenharia diaria, calibragem matematica, logica de nucleo e testes unitarios.<br>**`GPT-6.3 Astra`:** apenas refatoracoes complexas multi-arquivo ou impasses de alto risco. | **Nunca chamar o aplicativo ("Codex") de motor.** Sempre escrever a versao do `Sol`. Proibido usar `Astra` em leitura rotineira, automacao de navegador ou edicao mecanica. | `Claude Code (Sonnet / Opus)` ou `Grok Build (Grok High)` |
 | **Google Antigravity** | **`Orchestrator (Neon / Carbon)`** · **`Gemini Neon`** *(Low/Med/High/XHigh)* · **`Gemini Carbon`** *(Low/Med/High)* · **`Gemini Helium`** · **`Gemini Hydrogen`** *(+ `Claude Opus`/`Sonnet` se ativos no seletor)* | **`Helium`:** tarefas rapidas do dia a dia.<br>**`Hydrogen (Medium)` / `Carbon (Low)`:** scripts em lote, recortes, operacoes rapidas.<br>**`Carbon (Medium/High)`:** auditoria de repositorio, codigo/Canvas e integracao.<br>**`Neon (High)` / `Orchestrator (Neon)`:** arquitetura, gestao de sprint e consolidacao de contratos.<br>**`Claude Opus/Sonnet` no seletor:** usar quando houver cota ativa antes de consumir o app separado. | Nao rodar tarefas bracais em `Neon (High/XHigh)`. | `Claude Code (Sonnet)` para gestao/diagnostico |
 | **Qoder (Alibaba/Qwen)** | **`Qwen4-Max`** (`0.4×`) · **`Qwen3.8-Max`** (`0.5×`, `0.2×` off-peak) · **`Qwen3.8-Flash`** (`0.1×`, `0.04×` off-peak) · **`Step-5`** (`0.18×`) · **`GLM-5.4` / `5.3`** (`0.8×`) · **`Cantus`** (`4.0×`) · **`Sonus`** (`8.0×`) | **`Qwen4-Max` (`0.4×`):** padrao para auditoria de QA, CSS/UI responsiva, HTML/JS isolado e testes de regressao.<br>**`Qwen3.8-Max` (`0.5×` / `0.2×` off-peak):** tabelas, CSVs, checklists e alternativa em janela off-peak.<br>**`Qwen3.8-Flash` (`0.1×` / `0.04×` off-peak):** ajustes mecanicos pequenos, rodar testes e commits simples.<br>**`Step-5` (`0.18×`):** apoio barato no off-peak. | **PROIBIDO usar `Sonus` (`8.0×`) ou `Cantus` (`4.0×`)** — queimam 10×–20× mais cota que `Qwen4-Max`. Nao empilhar a fila toda no Qoder. | `Grok Build (Grok High)` ou `Antigravity (Gemini Helium / Carbon Medium)` |
+
+### Motor Mais Economico que Da Conta
+- **Todo proximo passo informa motor + esforco recomendados e uma alternativa**, inclusive correcao, devolucao e tarefa avulsa. Nunca indicar so a plataforma.
+- Escolher o **mais barato que de conta da tarefa**, nunca o mais caro por reflexo nem por repetir o motor do passo anterior.
+- **Esforco menor:** escopo fechado, poucos arquivos e teste que prova o resultado. **Esforco maior:** seguranca, dinheiro, banco de dados, arquitetura, dependencia critica ou muitos arquivos. Nesses casos, dizer em poucas palavras por que o gasto compensa.
+- Se varios passos seguidos cairem no mesmo motor, distribuir entre plataformas com cota, para nao esgotar uma delas em uma sessao.
 
 ### Isolamento Estrito Entre Ferramentas (Regra de Ouro)
 1. **Nenhuma IA abre, invoca ou controla outra IA no computador.** Cada prompt e salvo para o operador humano colar na respectiva plataforma.
@@ -147,7 +154,7 @@ Antes de responder, **sempre confira no disco** (`ls`, `git status`, `git branch
 
 ```markdown
 **Plataforma:** <Antigravity | Claude Code | Codex | Qoder | Grok Build>
-**Motor sugerido:** `<nome exato do seletor e esforco>` *(contingencia: <Alt 1>)*
+**Motor sugerido:** `<nome exato do seletor e esforco, o mais economico que de conta>` *(contingencia: <Alt 1>)*
 **Tarefa:** <resumo objetivo em ate 1 frase — nunca apenas o numero>
 
 **Texto para colar:**
@@ -186,6 +193,40 @@ Sempre que o usuario avisar que um prompt terminou ou enviar um relatorio (o lev
    ```
 5. **Se o build/publicacao usar Claude Code na etapa final:** dividir em **sessoes novas separadas** (ex.: `a` Revisao em `Opus` → `b` Build/Testes/Capturas em `Sonnet` → `c` Parecer visual/final em `Opus`) para nao quebrar o *prompt cache*.
 6. **Fechar exibindo na tela** os proximos mini-prompts liberados (no formato estrito da Secao 6).
+7. **Ao fechar uma rodada,** oferecer pronta a mensagem de status para os socios (abaixo).
+
+### Mensagem de Status para os Socios (WhatsApp)
+Preparar **ao fechar cada rodada** e **sempre que o usuario pedir**. Serve para quem nao acompanha os relatorios entender o que cada prompt faz e como as IAs estao sendo orquestradas. **O orquestrador so prepara o texto; quem revisa e envia e o usuario.**
+
+```text
+Oi, <nome>! Quero te mostrar como esta o trabalho do <projeto> nesta etapa: <objetivo da rodada em linguagem simples>.
+
+Cada tarefa e um prompt, e cada prompt vai para a IA mais indicada para aquele servico. No fim, ela entrega um relatorio, que e conferido antes de seguir. O planejamento comecou com <plataforma e motor> e agora e conduzido por <plataforma e motor>.
+
+✅ concluido | 🔄 em andamento | ⏳ ainda nao comecou
+
+*00. Prompt Master* 🧭
+_<Plataforma> (<Motor>)_
+E o plano geral: diz a ordem, a IA de cada tarefa e o que ja foi feito.
+
+*01. <Titulo curto>* <✅ | 🔄 | ⏳>
+_<Plataforma> (<Motor>)_
+<Uma frase simples: o que esse prompt faz.>
+
+(repetir para todos, ate o ultimo)
+
+📌 *O que depende de nos*
+• <Pendencia que so os socios podem resolver>
+
+<O que ja foi publicado e o que ainda nao foi.> Se quiser entender melhor algum item, me fala que eu te explico!
+```
+
+- **Ordem da pasta:** do `00` ao ultimo, sem agrupar por situacao. Incluir prompts extras (ex.: `07B`) no lugar deles.
+- **Status conferido na hora**, no disco e no Git. "Concluido" exige relatorio auditado e aprovado; executado sem auditoria continua 🔄.
+- **Motor realmente usado**, conforme o relatorio ou o usuario. Nos que ainda nao rodaram, o motor planejado. Se nao der para confirmar, avisar o usuario fora da mensagem, para ele corrigir antes de enviar.
+- **Linguagem simples:** sem jargao, sigla sem explicacao, branch, commit ou nome de biblioteca.
+- **Respeitar cortes:** nao trazer de volta assunto que o usuario mandou tirar. Nao expor segredos nem dados pessoais.
+- **Escrever com acentuacao normal** (este arquivo omite acentos, a mensagem nao) e com negrito e italico do WhatsApp (`*negrito*`, `_italico_`).
 
 ---
 
