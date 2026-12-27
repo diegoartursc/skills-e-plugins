@@ -108,7 +108,7 @@ O Prompt Zero e a **fonte unica de verdade** do sprint (nao duplicar listas conf
 5. **Matriz de Branches e Propriedade Exclusiva de Arquivos (Intersecao Zero):**
    - Cada frente paralela edita apenas sua lista exclusiva de arquivos em branch propria (`codex/...`, `qoder/...`, `grok/...`, `antigravity/...`) e converge na branch `integracao/<nome-do-sprint>`.
 6. **Tabela Viva de Status dos Prompts:**
-   - `Prompt | Tarefa | Prioridade/Esforco | Plataforma + Motor (Esforco) | Branch | Contingencia | Dependencia | Status | Relatorio`.
+   - `Prompt (numero + titulo curto) | Tarefa | Prioridade/Esforco | Plataforma + Motor (Esforco) | Branch | Contingencia | Dependencia | Status | Relatorio`.
 7. **Registro de Cota / Disponibilidade:** anotar aqui se alguma plataforma estiver sem cota no dia e qual contingencia assumiu.
 
 ---
@@ -136,6 +136,12 @@ Todo arquivo `NN - ...md` deve ser enxuto e trazer exatamente estas 6 secoes (al
 
 Antes de responder, **sempre confira no disco** (`ls`, `git status`, `git branch` e `relatorios/`) quais commits e relatorios ja existem. Nunca autorize prompt com dependencia antes da barreira existir no disco.
 
+### Nunca Citar um Prompt So pelo Numero
+- Sempre que mencionar um prompt ao usuario (chat, voz, resumo, relatorio, PR ou decisao), junte ao numero um **titulo curto de 2 a 5 palavras-chave** que diga do que ele trata. Para o usuario, "07" e "08" sozinhos sao abstratos.
+- **Certo:** "07 (validacao de dados do backend) terminou; falta liberar o 08 (notificacoes e aceite dos termos)". **Errado:** "07 terminou, falta liberar o 08".
+- Use sempre o **mesmo titulo** para o mesmo prompt, tirado do `<Resumo curto>` do nome do arquivo e em linguagem simples, sem depender de sigla ou nome de biblioteca.
+- Em listas e intervalos, de o titulo de cada um; nao escreva apenas "01 a 06". Tags de dependencia em nomes de arquivo (`[APOS 01-02]`) continuam so com numeros.
+
 ### FORMATO ESPERADO (conferir antes de enviar)
 - Quando houver **1 unico proximo passo**, ou quando o usuario pedir **os proximos mini-prompts que podem rodar concomitantemente (em paralelo)**, exibir diretamente na tela usando **este bloco padrao** para cada prompt liberado (com **linha em branco antes do bloco copiavel** para facilitar copiar):
 
@@ -156,7 +162,7 @@ Execute o prompt `orquestra-de-prompts/<nome-do-sprint>/<NOME_EXATO_DO_ARQUIVO.m
 
 ### FORMATO PROIBIDO (nunca enviar)
 - Historinhas, poesia, elogios, desculpas longas, citacoes ou piadas.
-- Numeros soltos sem dizer aplicativo + tarefa ("rode o 08", "faca o 07").
+- Numeros soltos sem titulo curto ("o 07 terminou") ou, ao indicar o que executar, sem aplicativo + tarefa ("rode o 08", "faca o 07").
 - Misturar prompt travado por dependencia como se ja pudesse rodar agora.
 - Colar o texto logo apos o rotulo sem linha em branco separando o bloco copiavel.
 - Repetir o nome do motor ou texto longo de trava dentro do mini-prompt para colar.
