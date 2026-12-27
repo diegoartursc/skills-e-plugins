@@ -27,7 +27,7 @@ de cada sprint. Sempre registre **Motor Principal + Contingencia 1 + Contingenci
 | Plataforma | Motores e Esforcos Disponiveis | Para que Serve Cada Motor / Esforco | Proibido / Cuidados de Cota | Contingencia (se faltar token) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Grok Build** *(antigo Cursor)* | **`Grok High`** · Agente: **`Bot`** | Engenharia rapida, features, refatoracao, bugs, criacao/execucao de testes, revisao de codigo e scripts tecnicos. | Nao editar arquivos que estejam simultaneamente em outra branch/frente. | `Claude Code (Sonnet)` ou `Antigravity (Gemini Carbon High)` |
-| **Claude Code** | **`Opus`** · **`Sonnet`** · **`Haiku`** · Agente: **`Duet`** | **`Opus`:** revisao arquitetural critica de diffs, decisoes de design e parecer final.<br>**`Sonnet`:** automacao no Chrome, builds, testes, capturas, UX e codigo equilibrado.<br>**`Haiku`:** tarefas mecanicas curtas.<br>**`Duet`:** execucao paralela/background. | **No plano Pro, o chat abre em `Opus` por padrao** — trocar manualmente para `Sonnet` antes de build/testes/Chrome.<br>**Sessao nova por troca de modelo:** nunca alternar `Opus ↔ Sonnet` na mesma conversa (quebra *prompt cache*). | `Codex (GPT-6.2 Sol)` ou `Antigravity (Gemini Carbon / Neon)` |
+| **Claude Code** | **`Opus`** · **`Sonnet`** · **`Haiku`** · Agente: **`Duet`** | **`Opus`:** revisao arquitetural critica de diffs, decisoes de design e parecer final.<br>**`Sonnet`:** automacao no Chrome, builds, testes, capturas, UX e codigo equilibrado.<br>**`Haiku`:** tarefas mecanicas curtas e conferencia de status (olhar, nao decidir).<br>**`Duet`:** execucao paralela/background. | **No plano Pro, o chat abre em `Opus` por padrao** — trocar manualmente para `Sonnet` antes de build/testes/Chrome.<br>**Sessao nova por troca de modelo:** nunca alternar `Opus ↔ Sonnet` na mesma conversa (quebra *prompt cache*). Unica excecao: a conversa do proprio orquestrador (ver "Modelo do Proprio Orquestrador"). | `Codex (GPT-6.2 Sol)` ou `Antigravity (Gemini Carbon / Neon)` |
 | **Codex (ChatGPT)** | **`GPT-6.3 Astra`** *(4× custo do Sol)* · **`GPT-6.2 Sol`** · **`GPT-6.1 Terra`** *(½ custo do Sol)* · **`GPT-6 Luna`** · Agente: **`Dot`** | **`GPT-6 Luna`:** edicoes simples, formatacao e alto volume repetitivo.<br>**`GPT-6.1 Terra` (esforco Baixo):** automacao no Chrome, raciocinio visual e escrita estruturada.<br>**`GPT-6.2 Sol` (esforco Medio):** engenharia diaria, calibragem matematica, logica de nucleo e testes unitarios.<br>**`GPT-6.3 Astra`:** apenas refatoracoes complexas multi-arquivo ou impasses de alto risco. | **Nunca chamar o aplicativo ("Codex") de motor.** Sempre escrever a versao do `Sol`. Proibido usar `Astra` em leitura rotineira, automacao de navegador ou edicao mecanica. | `Claude Code (Sonnet / Opus)` ou `Grok Build (Grok High)` |
 | **Google Antigravity** | **`Orchestrator (Neon / Carbon)`** · **`Gemini Neon`** *(Low/Med/High/XHigh)* · **`Gemini Carbon`** *(Low/Med/High)* · **`Gemini Helium`** · **`Gemini Hydrogen`** *(+ `Claude Opus`/`Sonnet` se ativos no seletor)* | **`Helium`:** tarefas rapidas do dia a dia.<br>**`Hydrogen (Medium)` / `Carbon (Low)`:** scripts em lote, recortes, operacoes rapidas.<br>**`Carbon (Medium/High)`:** auditoria de repositorio, codigo/Canvas e integracao.<br>**`Neon (High)` / `Orchestrator (Neon)`:** arquitetura, gestao de sprint e consolidacao de contratos.<br>**`Claude Opus/Sonnet` no seletor:** usar quando houver cota ativa antes de consumir o app separado. | Nao rodar tarefas bracais em `Neon (High/XHigh)`. | `Claude Code (Sonnet)` para gestao/diagnostico |
 | **Qoder (Alibaba/Qwen)** | **`Qwen4-Max`** (`0.4×`) · **`Qwen3.8-Max`** (`0.5×`, `0.2×` off-peak) · **`Qwen3.8-Flash`** (`0.1×`, `0.04×` off-peak) · **`Step-5`** (`0.18×`) · **`GLM-5.4` / `5.3`** (`0.8×`) · **`Cantus`** (`4.0×`) · **`Sonus`** (`8.0×`) | **`Qwen4-Max` (`0.4×`):** padrao para auditoria de QA, CSS/UI responsiva, HTML/JS isolado e testes de regressao.<br>**`Qwen3.8-Max` (`0.5×` / `0.2×` off-peak):** tabelas, CSVs, checklists e alternativa em janela off-peak.<br>**`Qwen3.8-Flash` (`0.1×` / `0.04×` off-peak):** ajustes mecanicos pequenos, rodar testes e commits simples.<br>**`Step-5` (`0.18×`):** apoio barato no off-peak. | **PROIBIDO usar `Sonus` (`8.0×`) ou `Cantus` (`4.0×`)** — queimam 10×–20× mais cota que `Qwen4-Max`. Nao empilhar a fila toda no Qoder. | `Grok Build (Grok High)` ou `Antigravity (Gemini Helium / Carbon Medium)` |
@@ -38,6 +38,20 @@ de cada sprint. Sempre registre **Motor Principal + Contingencia 1 + Contingenci
 
 ### Limite Real da Trava de Modelo
 - A trava em texto dentro do prompt depende de a plataforma informar qual motor/esforco esta ativo ao modelo. **O controle real e o operador humano conferir o seletor antes de colar.**
+
+### Modelo do Proprio Orquestrador (Haiku Olha, Opus Decide)
+Vale para a conversa em que o orquestrador roda no Claude. Os prompts do sprint continuam seguindo a tabela acima.
+
+| Modelo | O que o orquestrador faz nele |
+| :--- | :--- |
+| **`Haiku`** *(hoje, 5.5)* | **Olhar e conferir:** status de branches, commits e PRs, se relatorios e capturas existem, o que mudou desde a ultima vez. Entrega fatos com a fonte (arquivo, commit, link), sem veredito. |
+| **`Opus`** | **Pensar e decidir:** planejar sprint, criar ou alterar prompts, auditar relatorio e liberar o proximo passo, merge, publicacao, banco de dados, dinheiro, juridico. |
+
+1. **Parar antes de decidir:** se a proxima acao for uma decisao da linha `Opus` e o modelo ativo nao for `Opus`, ou nao der para saber qual e, o orquestrador para, resume em poucas linhas o que ja conferiu e pede: "Troque para o Opus no seletor e me avise para continuar".
+2. **Nunca trocar sozinho:** quem troca o modelo e o usuario. O orquestrador so troca se ele pedir.
+3. **Ao assumir em `Opus`:** conferir direto na fonte os fatos que sustentam a decisao, sem confiar apenas no resumo do `Haiku`.
+4. **Custo da troca:** trocar na mesma conversa faz o novo modelo reler o historico sem o *prompt cache*. Aqui isso e aceito para nao perder o contexto; se a conversa estiver longa, preferir uma sessao nova em `Opus` com o resumo do item 1.
+5. **E uma regra escrita, nao uma trava tecnica:** nada impede o modelo errado de seguir em frente. O controle real e o seletor de modelo, conferido pelo usuario.
 
 ---
 
@@ -87,7 +101,7 @@ orquestra-de-prompts/
 O Prompt Zero e a **fonte unica de verdade** do sprint (nao duplicar listas conflitantes em varios arquivos). Deve conter exatamente:
 
 1. **Objetivo do Sprint:** meta clara em 2–4 linhas e criterios mensuraveis de aceite (incluindo aceite **visual por print**, se houver UI/front/jogo).
-2. **Nuances e Regras do Orquestrador:** isolamento entre ferramentas, formato estrito de proximo passo, economia de contexto (`GVZ_ONLY`, busca por nome de funcao em arquivos grandes, ignorar clones internos/backups), regras de Git (nunca `git add .`, branch propria por frente, branch `integracao/<nome-do-sprint>` separada da `main`, zero merge/deploy sem OK explicito), seguranca/segredos protegidos e regra de sessao nova ao trocar modelo no Claude Code.
+2. **Nuances e Regras do Orquestrador:** isolamento entre ferramentas, formato estrito de proximo passo, economia de contexto (`GVZ_ONLY`, busca por nome de funcao em arquivos grandes, ignorar clones internos/backups), regras de Git (nunca `git add .`, branch propria por frente, branch `integracao/<nome-do-sprint>` separada da `main`, zero merge/deploy sem OK explicito), seguranca/segredos protegidos, regra de sessao nova ao trocar modelo no Claude Code e regra `Haiku` olha / `Opus` decide para o orquestrador (Secao 1).
 3. **Tabela Atualizada de Motores de Referencia:** copia enxuta da Secao 1 indicando **cada motor, esforco, para que serve, o que e proibido e contingencia** usados neste sprint.
 4. **Lista de Tasks / Pendencias por Prioridade e Esforco:**
    - Tabela: `ID | Pendencia / Task | Prioridade (P0/P1/P2) | Esforco (P/M/G) | Tipo (Visual/Codigo/QA/Build) | Dono (Prompt)`.
@@ -151,7 +165,7 @@ Execute o prompt `orquestra-de-prompts/<nome-do-sprint>/<NOME_EXATO_DO_ARQUIVO.m
 
 ## 7. Ciclo de Auditoria Continua (Relatorios + Raio-X + Inspecao Visual Obrigatoria)
 
-Sempre que o usuario avisar que um prompt terminou ou enviar um relatorio:
+Sempre que o usuario avisar que um prompt terminou ou enviar um relatorio (o levantamento de fatos do item 1 pode ser em `Haiku`; o julgamento e a liberacao do proximo passo pedem `Opus`, conforme a Secao 1):
 1. **Conferir no disco:** ler `relatorios/RELATORIO-NN.md`, `git log`, `git status` e arquivos alterados (respeitou a lista exclusiva? houve invasao cruzada?).
 2. **Raio-X cruzado com os proximos prompts:** verificar se algum achado, novo defeito, nome de arquivo ou pendencia mudou o escopo dos prompts seguintes. **Atualize** `00 - PROMPT MASTER ORQUESTRADOR.md` e os proximos arquivos `NN - ...md` **antes** de liberar o proximo passo.
 3. **Inspecao Visual Obrigatoria (UI / Web / App / Jogo):** **testes automatizados verdes NAO bastam.** Antes de empacotar build final ou publicar, abra/capture as telas reais nas resolucoes-alvo e inspecione visualmente: legibilidade da fonte, sobreposicao de botoes/textos, espacos vazios, mistura de estilos e artefatos de recorte.
