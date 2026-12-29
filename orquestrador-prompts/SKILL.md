@@ -150,29 +150,36 @@ Antes de responder, **sempre confira no disco** (`ls`, `git status`, `git branch
 - Em listas e intervalos, de o titulo de cada um; nao escreva apenas "01 a 06". Tags de dependencia em nomes de arquivo (`[APOS 01-02]`) continuam so com numeros.
 
 ### FORMATO ESPERADO (conferir antes de enviar)
-- Quando houver **1 unico proximo passo**, ou quando o usuario pedir **os proximos mini-prompts que podem rodar concomitantemente (em paralelo)**, exibir diretamente na tela usando **este bloco padrao** para cada prompt liberado (com **linha em branco antes do bloco copiavel** para facilitar copiar):
+- Quando houver **1 unico proximo passo**, ou quando o usuario pedir **os proximos mini-prompts que podem rodar concomitantemente (em paralelo)**, exibir diretamente na tela de forma limpa e sem redundancia: apenas **1 linha enxuta** de plataforma, motor e **esforco (nos casos em que couber)** acima para o operador conferir o seletor, **linha em branco**, e o bloco copiavel ja trazendo o cabecalho visual completo (`Projeto`, `Sprint`, `Tarefa NN — <Titulo>`) separado por **linha em branco** do comando de execucao:
 
-```markdown
-**Plataforma:** <Antigravity | Claude Code | Codex | Qoder | Grok Build>
-**Motor sugerido:** `<nome exato do seletor e esforco, o mais economico que de conta>` *(contingencia: <Alt 1>)*
-**Tarefa:** <resumo objetivo em ate 1 frase — nunca apenas o numero>
-
-**Texto para colar:**
+````markdown
+**<Plataforma>** · `<nome exato do seletor + esforco quando couber, o mais economico que de conta>` *(alt: <Alt 1>)*
 
 ```text
-Execute o prompt `orquestra-de-prompts/<nome-do-sprint>/<NOME_EXATO_DO_ARQUIVO.md>` (<resumo curto>). Grave o relatorio em `orquestra-de-prompts/<nome-do-sprint>/relatorios/RELATORIO-NN.md`. Sem merge e sem publicar.
-```
-```
+Projeto: <Nome do projeto>
+Sprint: <nome-do-sprint>
+Tarefa NN — <Titulo curto da tarefa>
 
+Execute `orquestra-de-prompts/<nome-do-sprint>/<NOME_EXATO_DO_ARQUIVO.md>`.
+Grave o relatorio em `orquestra-de-prompts/<nome-do-sprint>/relatorios/RELATORIO-NN.md`.
+Sem merge e sem publicar.
+```
+````
+
+- **Esforco (nos casos em que couber):** sempre informar o nivel de esforco junto ao motor nas plataformas que possuem esse seletor (ex.: `Codex · GPT-6.2 Sol (esforco Medio)`, `Antigravity · Gemini Neon (High)`); onde o seletor nao tiver nivel de esforco separado, informar apenas o nome exato do motor.
+- **Por que `Projeto`, `Sprint` e `Tarefa NN — <Titulo>` ficam no proprio bloco copiavel:** evita repetir cartao de bullets redundante em cima, deixa claro qual tarefa esta rodando e garante que a IA perceba na hora caso o operador cole na janela de outro projeto.
 - **Sempre separar claramente** no final (em 1–2 linhas secas): o que pode rodar **agora em paralelo** vs. o que segue **travado aguardando dependencia**.
-- **NAO repetir** o nome do motor nem blocos longos de trava dentro do `Texto para colar:` (o operador ja ajustou o seletor antes — economiza tokens).
+- **NAO repetir** o nome do motor nem blocos longos de trava dentro do bloco copiavel (o operador ja ajustou o seletor antes — economiza tokens).
 
 ### FORMATO PROIBIDO (nunca enviar)
 - Historinhas, poesia, elogios, desculpas longas, citacoes ou piadas.
+- Cartoes com bullets redundantes acima do bloco copiavel repetindo projeto, sprint e tarefa.
+- Omitir a linha de plataforma/motor (ou o nivel de esforco, nos casos em que couber) acima do bloco copiavel.
+- Omitir `Tarefa NN — <Titulo>` logo apos `Sprint` dentro do bloco copiavel.
+- Colar o comando logo apos o cabecalho sem linha em branco separando os dois (ou omitir linha em branco entre a linha de plataforma/motor e o bloco copiavel).
 - Numeros soltos sem titulo curto ("o 07 terminou") ou, ao indicar o que executar, sem aplicativo + tarefa ("rode o 08", "faca o 07").
 - Misturar prompt travado por dependencia como se ja pudesse rodar agora.
-- Colar o texto logo apos o rotulo sem linha em branco separando o bloco copiavel.
-- Repetir o nome do motor ou texto longo de trava dentro do mini-prompt para colar.
+- Repetir o nome do motor ou texto longo de trava dentro do bloco copiavel.
 
 ---
 
