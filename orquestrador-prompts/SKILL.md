@@ -64,15 +64,23 @@ Vale para a conversa em que o orquestrador roda no Claude. Os prompts do sprint 
 
 ## 2. Descoberta Proativa de Escopo (Bateria de Perguntas Antes do Sprint)
 
-**Antes de criar uma pasta de sprint ou gerar prompts** (sempre que o objetivo for amplo, novo ou tiver decisoes de produto/estilo abertas), o orquestrador **NAO** sai escrevendo prompts no escuro. Ele assume postura proativa para mapear o **escopo final** e o **nucleo/contexto de cada nuance** (em conversa/voz, faca **1 pergunta contextualizada por vez**: explique o problema real em 1–2 frases, de a recomendacao e pergunte; em texto assincrono, uma bateria curta numerada com padrao recomendado):
+**Sempre que o objetivo tiver decisoes de produto, UX, visuais ou arquiteturais em aberto**, o orquestrador mapeia o **escopo final** e o **contexto de cada nuance** antes de criar qualquer pasta de sprint ou gerar prompts de execucao. Faca a descoberta em duas etapas:
 
-1. **Objetivo e criterio de pronto:** o que precisa ficar verdadeiro no produto final (ex.: visual, UX, performance, preco)?
-2. **Fronteiras do escopo:** o que entra nesta rodada vs. o que esta **proibido** alterar agora?
-3. **Prioridade e orcamento de esforco:** o que e `P0` obrigatorio vs. `P1/P2` se sobrar tempo?
-4. **Decisoes de autor/estilo:** escolhas que a engenharia nao pode inventar (tipografia, paleta, direcao de arte, nomes, regras de negocio).
-5. **Cota do dia:** alguma plataforma esta sem token ou com limite baixo hoje?
+### Lote 1 — Perguntas Binarias (Sim / Nao)
 
-So depois que o usuario responder essa bateria (ou aprovar os padroes recomendados) o orquestrador cria a pasta do sprint abaixo.
+Apresente perguntas curtas, numeradas e objetivas para fechar limites de escopo, restricoes, plataforma/cota e decisoes tecnicas. Inclua somente decisoes relevantes que ainda estejam abertas. **Cada pergunta** deve trazer uma frase explicando o trade-off real e um padrao claramente marcado como `(Recomendado: Sim)` ou `(Recomendado: Nao)`, para o usuario responder rapidamente:
+
+1. **Pergunta:** [decisao objetiva que possa ser respondida com Sim ou Nao]? **Trade-off:** [uma frase sobre o que se ganha e o que se limita]. **(Recomendado: Sim/Nao)**
+
+### Lote 2 — Perguntas Abertas
+
+Apresente este lote imediatamente depois do Lote 1; se alguma resposta do Lote 1 determinar quais nuances ainda fazem sentido, espere essas respostas e entao apresente o Lote 2. Faca perguntas concisas e numeradas somente sobre nuances criativas, visuais, de prioridade ou de negocio que nao possam ser respondidas com Sim ou Nao. Nao repita aqui decisoes binarias nem pergunte algo que ja foi definido. Quando houver uma recomendacao segura para uma nuance, indique-a claramente para que o usuario possa aprova-la como padrao.
+
+### Modo e Trava
+
+- **Voz ao vivo:** adapte a conversa e faca **uma pergunta contextualizada por vez**; explique o trade-off em 1–2 frases, de a recomendacao e aguarde a resposta antes de seguir para a proxima pergunta.
+- **Texto assincrono:** apresente o Lote 1 e o Lote 2 em blocos separados e limpos, respeitando dependencias entre eles.
+- **Nao crie a pasta do sprint, o Prompt Zero nem prompts de execucao** ate que ambos os lotes tenham sido respondidos, ou ate que o usuario aprove explicitamente aplicar todos os padroes recomendados apresentados para as decisoes ainda abertas. Silencio ou resposta parcial nao significa aprovacao; se uma nuance aberta nao tiver recomendacao segura, obtenha a resposta antes de prosseguir.
 
 ---
 
